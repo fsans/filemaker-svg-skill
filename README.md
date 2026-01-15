@@ -1,11 +1,13 @@
 # FileMaker SVG Icon Builder Skill
 
-[![Version](https://img.shields.io/badge/version-1.0.1-blue.svg)](https://github.com/yourusername/filemaker-svg-skill)
+[![Version](https://img.shields.io/badge/version-1.0.2-blue.svg)](https://github.com/fsans/filemaker-svg-skill)
+[![AgentSkills](https://img.shields.io/badge/AgentSkills-compatible-brightgreen.svg)](https://agentskills.io/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-Build, heal, and validate SVG icons for FileMaker Pro button icons and button bars according to the FileMaker Pro 14 SVG Grammar specification.
+An [AgentSkills.io](https://agentskills.io/) compatible skill for building, healing, and validating SVG icons for FileMaker Pro button icons and button bars according to the FileMaker Pro 14 SVG Grammar specification.
 
 **Created:** January 15, 2026
+**Standard:** AgentSkills.io v1.0
 
 ## Features
 
@@ -16,6 +18,18 @@ Build, heal, and validate SVG icons for FileMaker Pro button icons and button ba
 ✓ **Pre-built templates** for common patterns
 ✓ **Python scripts** for healing and validation
 ✓ **Comprehensive documentation** with examples
+
+## Compatible AI Agents & IDEs
+
+This skill follows the [AgentSkills.io](https://agentskills.io/) standard and works with:
+
+- **Claude Desktop** - Anthropic's desktop application
+- **Claude Code** (Console) - Web-based coding assistant at claude.ai/code
+- **Windsurf IDE** - AI-powered IDE with agent support
+- **Cursor** - AI-first code editor
+- **Cline** - VS Code extension for AI coding
+- **Kilo** - AI coding assistant
+- And other AgentSkills-compatible agents
 
 ## Available Formats
 
@@ -31,12 +45,54 @@ Both files contain identical content with the same directory structure.
 
 ## Installation
 
-### Option 1: Using the .skill file
-Install directly in Claude Code by loading the `.skill` file
+Installation varies by agent/IDE. Choose the method for your environment:
 
-### Option 2: Using the .zip file
+### Claude Desktop
+
+1. Open Claude Desktop
+2. Go to Settings → Skills
+3. Click "Add Skill" or "Install from file"
+4. Upload `filemaker-svg-builder.skill` or `filemaker-svg-builder.zip`
+
+### Claude Code (Console - claude.ai/code)
+
+1. Navigate to claude.ai/code
+2. Access Skills/Settings panel
+3. Upload the `filemaker-svg-builder.zip` file
+4. The skill will be installed and ready to use
+
+### Windsurf IDE
+
+1. Open Windsurf IDE
+2. Access the Skills panel (View → Skills)
+3. Click "Install Skill"
+4. Select `filemaker-svg-builder.skill` or extract and point to the `filemaker-svg-builder/` directory
+
+### Cursor
+
+1. Open Cursor
+2. Open Command Palette (Cmd/Ctrl+Shift+P)
+3. Search for "Install Agent Skill"
+4. Browse to `filemaker-svg-builder.skill` or the extracted directory
+
+### Cline (VS Code Extension)
+
+1. Open VS Code with Cline extension installed
+2. Open Cline panel
+3. Go to Skills section
+4. Click "Add Skill" and select the `.skill` file or directory
+
+### Manual Installation (Universal)
+
+For any AgentSkills-compatible agent:
+
 1. Extract `filemaker-svg-builder.zip`
-2. Install the extracted `filemaker-svg-builder` directory
+2. Copy the `filemaker-svg-builder/` directory to your agent's skills folder:
+   - **Claude Desktop**: `~/.claude/skills/`
+   - **Windsurf**: `~/.windsurf/skills/`
+   - **Cursor**: `~/.cursor/skills/`
+   - **VS Code (Cline)**: `~/.vscode/skills/` or workspace `.vscode/skills/`
+3. Restart your agent/IDE
 
 ## Contents
 
@@ -59,12 +115,15 @@ filemaker-svg-builder/
 
 ## Quick Start
 
-After installing the skill, trigger it by asking:
+After installing the skill, trigger it by asking your AI agent:
 - "Create a FileMaker SVG icon for a button"
 - "Build a theme-compatible FileMaker button bar icon"
 - "Validate this SVG for FileMaker Pro"
 - "Help me create a FileMaker-compatible icon"
 - "Fix my SVG to be FileMaker-compatible"
+- "Heal this SVG file for FileMaker"
+
+The skill will automatically activate and guide you through the process.
 
 ## Python Scripts Usage
 
@@ -127,7 +186,17 @@ For issues or questions about this skill:
 - Review `SKILL.md` for complete usage instructions
 - Check `references/` for detailed specification
 - Test icons with the validation script before deployment
-- [Open an issue](https://github.com/yourusername/filemaker-svg-skill/issues) on GitHub
+- [Open an issue](https://github.com/fsans/filemaker-svg-skill/issues) on GitHub
+
+## About AgentSkills.io
+
+This skill follows the [AgentSkills.io](https://agentskills.io/) standard, which enables:
+- **Portability** - Use the same skill across different AI agents and IDEs
+- **Consistency** - Standardized skill format and structure
+- **Interoperability** - Works with any AgentSkills-compatible agent
+- **Reusability** - Share skills across teams and projects
+
+Learn more about creating and using agent skills at [agentskills.io](https://agentskills.io/).
 
 ## License
 
@@ -140,6 +209,13 @@ This skill is based on the FileMaker Pro 14 SVG Grammar specification published 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## Changelog
+
+### v1.0.2 (2026-01-15)
+- Updated to AgentSkills.io standard compliance
+- Added compatibility information for multiple AI agents and IDEs
+- Added installation instructions for Claude Desktop, Claude Code, Windsurf, Cursor, Cline
+- Updated all documentation to be agent-agnostic
+- Added AgentSkills.io badge and references
 
 ### v1.0.1 (2026-01-15)
 - Added SVG healing script (`heal_filemaker_svg.py`)

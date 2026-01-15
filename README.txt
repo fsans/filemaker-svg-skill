@@ -1,16 +1,33 @@
 FileMaker SVG Icon Builder Skill
 =================================
 
+An AgentSkills.io compatible skill for building, healing, and validating
+SVG icons for FileMaker Pro.
+
 Created: January 15, 2026
+Standard: AgentSkills.io v1.0
+Repository: https://github.com/fsans/filemaker-svg-skill
+
+COMPATIBLE AI AGENTS & IDEs
+----------------------------
+
+This skill works with any AgentSkills-compatible agent:
+- Claude Desktop
+- Claude Code (Console)
+- Windsurf IDE
+- Cursor
+- Cline (VS Code extension)
+- Kilo
+- And other AgentSkills-compatible agents
 
 AVAILABLE FORMATS
 -----------------
 
-1. filemaker-svg-builder.skill (14 KB)
+1. filemaker-svg-builder.skill (19 KB)
    - Packaged skill file for direct installation
    - File format: .skill (zip with .skill extension)
 
-2. filemaker-svg-builder.zip (15 KB)
+2. filemaker-svg-builder.zip (21 KB)
    - Standard ZIP archive of the skill
    - Can be extracted and installed manually
 
@@ -20,12 +37,27 @@ Both files contain identical content with the same directory structure.
 INSTALLATION
 ------------
 
-Option 1: Using the .skill file
-   Install directly in Claude Code by loading the .skill file
+Installation varies by agent/IDE:
 
-Option 2: Using the .zip file
+CLAUDE CODE (Console):
+   1. Navigate to claude.ai/code
+   2. Access Skills/Settings panel
+   3. Upload filemaker-svg-builder.zip
+
+CLAUDE DESKTOP:
+   1. Open Settings → Skills
+   2. Click "Add Skill"
+   3. Upload filemaker-svg-builder.skill or .zip
+
+WINDSURF IDE:
+   1. Access Skills panel (View → Skills)
+   2. Click "Install Skill"
+   3. Select filemaker-svg-builder.skill
+
+CURSOR / CLINE / OTHER:
    1. Extract filemaker-svg-builder.zip
-   2. Install the extracted filemaker-svg-builder directory
+   2. Copy filemaker-svg-builder/ to agent's skills folder
+   3. See README.md for specific paths
 
 
 CONTENTS
@@ -128,6 +160,13 @@ For issues or questions about this skill:
 - Review SKILL.md for complete usage instructions
 - Check references/ for detailed specification
 - Test icons with the validation script before deployment
+
+
+AGENTSKILLS.IO STANDARD
+-----------------------
+
+This skill follows the AgentSkills.io standard for portability across
+AI agents and IDEs. Learn more at: https://agentskills.io/
 
 
 LICENSE
