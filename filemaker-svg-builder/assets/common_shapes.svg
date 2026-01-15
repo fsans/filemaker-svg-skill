@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1"
+     xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="400"
+     height="300"
+     viewBox="0 0 400 300">
+  <g>
+    <!-- Rectangle -->
+    <rect x="20" y="20" width="80" height="60" style="fill:#4A90E2;stroke:#2E5C8A;stroke-width:2"/>
+
+    <!-- Circle -->
+    <circle cx="170" cy="50" r="30" style="fill:#E24A4A;stroke:#8A2E2E;stroke-width:2"/>
+
+    <!-- Ellipse -->
+    <ellipse cx="280" cy="50" rx="50" ry="30" style="fill:#4AE27C;stroke:#2E8A4A;stroke-width:2"/>
+
+    <!-- Line -->
+    <line x1="20" y1="120" x2="100" y2="180" style="stroke:#8E44AD;stroke-width:3"/>
+
+    <!-- Polyline (open) -->
+    <polyline points="140,120 170,160 200,130 230,180"
+              style="stroke:#E67E22;stroke-width:3;fill:none"/>
+
+    <!-- Polygon (closed) -->
+    <polygon points="270,120 320,120 345,160 320,200 270,200 245,160"
+             style="fill:#F39C12;stroke:#C87F0A;stroke-width:2"/>
+
+    <!-- Path with curves -->
+    <path d="M 20 220 Q 60 180 100 220 T 180 220"
+          style="stroke:#16A085;stroke-width:3;fill:none"/>
+
+    <!-- Complex path -->
+    <path d="M 220 220 L 260 220 L 280 250 L 260 280 L 220 280 Z"
+          style="fill:#3498DB;stroke:#2471A3;stroke-width:2"/>
+  </g>
+</svg>
