@@ -279,31 +279,40 @@ class FileMakerSVGHealer:
             self.fixes_applied.append("Removed units from path data")
 
     def _fix_fill_and_stroke(self, element, tag):
-        """Add explicit fill and stroke for FileMaker theme compatibility."""
-        # Shape elements that should have explicit fill/stroke
-        shape_elements = ['path', 'circle', 'ellipse', 'rect', 'polygon', 'polyline', 'line']
+        """Remove fill attributes for FileMaker theme compatibility."""
+        # Shape elements that FileMaker can make theme-responsive
+        shape_elements = ['path', 'circle', 'ellipse', 'rect', 'polygon', 'polyline']
 
         if tag not in shape_elements:
             return
 
-        # Add explicit fill if missing
-        # FileMaker replaces explicit fills with fm_fill theme colors
-        if 'fill' not in element.attrib:
-            # Check if there's a style attribute with fill
-            style = element.get('style', '')
-            if 'fill' not in style:
-                # Add default fill that FileMaker will replace
-                element.set('fill', '#0000FF')
-                self.fixes_applied.append(f"Added explicit fill=\"#0000FF\" to <{tag}> (FileMaker will replace with theme color)")
+        # Remove fill attribute for theme-responsive shapes
+        # FileMaker wraps content in <g class="fm_fill"> and shapes inherit from parent
+        # Only keep fill if it's a URL reference (gradient) or explicit "none"
+        if 'fill' in element.attrib:
+            fill_value = element.get('fill')
+            # Keep gradients (url(#...)) and explicit "none"
+            if not (fill_value.startswith('url(') or fill_value == 'none'):
+                del element.attrib['fill']
+                self.fixes_applied.append(f"Removed fill attribute from <{tag}> (will inherit from FileMaker fm_fill wrapper)")
 
-        # Add explicit stroke for stroked shapes if missing
-        # Lines and polylines are typically stroked, others optional
-        if tag in ['line', 'polyline']:
-            if 'stroke' not in element.attrib:
-                style = element.get('style', '')
-                if 'stroke' not in style:
-                    element.set('stroke', '#000000')
-                    self.fixes_applied.append(f"Added explicit stroke=\"#000000\" to <{tag}>")
+        # Also check style attribute for fill
+        if 'style' in element.attrib:
+            style = element.get('style', '')
+            if 'fill:' in style and 'url(' not in style:
+                # Remove fill from style, keep other properties
+                style_parts = [s.strip() for s in style.split(';') if s.strip()]
+                new_style_parts = [s for s in style_parts if not s.startswith('fill:') or 'url(' in s or 'none' in s]
+                if len(new_style_parts) != len(style_parts):
+                    new_style = ';'.join(new_style_parts)
+                    if new_style:
+                        element.set('style', new_style)
+                    else:
+                        del element.attrib['style']
+                    self.fixes_applied.append(f"Removed fill from style attribute of <{tag}> (will inherit from FileMaker fm_fill wrapper)")
+
+        # Keep stroke attributes - FileMaker preserves these
+        # No changes needed for stroke
 
     def _fix_coordinate_attributes(self, element):
         """Fix coordinate attributes by removing units."""

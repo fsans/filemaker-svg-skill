@@ -6,6 +6,7 @@
      height="200"
      viewBox="0 0 200 200">
   <!-- Add your shapes here -->
-  <!-- Remember: Add explicit fill="#0000FF" for theme-compatible shapes -->
-  <!-- Example: <circle cx="100" cy="100" r="50" fill="#0000FF"/> -->
+  <!-- For theme-compatible shapes: OMIT fill attribute -->
+  <!-- FileMaker wraps in <g class="fm_fill"> and shapes inherit color -->
+  <!-- Example: <circle cx="100" cy="100" r="50"/> -->
 </svg>

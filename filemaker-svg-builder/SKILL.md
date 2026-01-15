@@ -29,8 +29,8 @@ cp assets/theme_button.svg my_button.svg
 <svg version="1.1" xmlns="http://www.w3.org/2000/svg"
      xmlns:xlink="http://www.w3.org/1999/xlink"
      width="100" height="100" viewBox="0 0 100 100">
-  <!-- Explicit fill - FileMaker replaces with theme color -->
-  <circle cx="50" cy="50" r="40" fill="#0000FF"/>
+  <!-- No fill attribute - will inherit from FileMaker fm_fill wrapper -->
+  <circle cx="50" cy="50" r="40"/>
 </svg>
 ```
 
@@ -40,9 +40,9 @@ cp assets/theme_button.svg my_button.svg
 <svg version="1.1" xmlns="http://www.w3.org/2000/svg"
      xmlns:xlink="http://www.w3.org/1999/xlink"
      width="100" height="100" viewBox="0 0 100 100">
-  <!-- Explicit fill and stroke - FileMaker replaces fill with theme -->
+  <!-- No fill, but stroke is preserved -->
   <rect x="20" y="20" width="60" height="60" rx="5"
-        fill="#0000FF" stroke="#000000" stroke-width="2"/>
+        stroke="#000000" stroke-width="2"/>
 </svg>
 ```
 
@@ -87,8 +87,8 @@ The healing script automatically corrects:
 ✓ **Odd coordinate counts** - Fixes polyline/polygon points
 ✓ **Degrees to radians** - Converts rotation/skew transformations
 ✓ **Encoding issues** - Converts UTF-16 to UTF-8
-✓ **Fill attribute on root SVG** - Removes (FileMaker adds fm_fill wrapper)
-✓ **Missing fills on shapes** - Adds explicit fill="#0000FF" for theme compatibility
+✓ **Fill attribute on root SVG** - Removes (not needed)
+✓ **Fill attributes on shapes** - Removes (except gradients/none) so they inherit from fm_fill
 
 ### Example Healing Session
 
@@ -205,68 +205,73 @@ Fix any errors reported by the validator. Common issues:
 
 ## Theme Integration (fm_fill)
 
-FileMaker wraps SVG content in `<g class="fm_fill">` to enable dynamic theming.
+FileMaker Pro automatically wraps SVG content in `<g class="fm_fill">` to enable dynamic theming.
 
-### Critical Principles
+### Critical Principles (From Official FileMaker Documentation)
 
 **For Theme-Compatible Icons:**
 
-1. **Root SVG**: Remove `fill` attribute from root `<svg>` element
-2. **Shape Elements**: Add explicit `fill` attribute (e.g., `fill="#0000FF"` or `fill="none"`)
-3. **Strokes**: Add explicit `stroke` attribute for stroked elements
-4. **FileMaker replaces** these explicit fills with theme colors via fm_fill
+1. **DO NOT add fill attributes** to shape elements
+2. **FileMaker automatically adds** `<g class="fm_fill">` wrapper when saving
+3. **Elements inherit** fill color from the fm_fill parent group
+4. **Strokes are preserved** - you can specify stroke properties
 
 ```xml
-<!-- CORRECT: Theme-compatible icon -->
+<!-- CORRECT: Your SVG (before FileMaker saves it) -->
 <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
-  <!-- No fill on root svg -->
-  <!-- Explicit fill on path - FileMaker replaces with theme color -->
-  <path d="M 20 80 L 50 20 L 80 80 Z" fill="#0000FF"/>
-  <circle cx="50" cy="50" r="10" fill="#0000FF" stroke="#000000" stroke-width="2"/>
+  <!-- No fill attribute - will inherit from fm_fill -->
+  <rect x="50" y="25" width="100" height="125"/>
 </svg>
 
-<!-- FileMaker wraps it as: -->
-<g class="fm_fill">
-  <svg ...>
-    <path d="M 20 80 L 50 20 L 80 80 Z" fill="#0000FF"/>
-    <!-- FileMaker replaces #0000FF with theme color -->
-  </svg>
-</g>
+<!-- After FileMaker Pro processes it: -->
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+  <g class="fm_fill">
+    <rect x="50" y="25" width="100" height="125"/>
+    <!-- Inherits fill color from fm_fill parent -->
+  </g>
+</svg>
 ```
 
-### Why Explicit Fill is Required
+### Key Rules
 
-- FileMaker **replaces** explicit fill values with theme colors
-- Omitting fill causes undefined behavior
-- Use `fill="none"` for transparent shapes
-- Use any color (e.g., `#0000FF`) for shapes that should adopt theme color
+**What FileMaker Does:**
+- Automatically wraps your shapes in `<g class="fm_fill">`
+- The fm_fill group provides the theme/conditional format color
+- Child elements **inherit** this color automatically
+
+**What You Should Do:**
+- ✅ **Omit** fill attributes on shapes (for theme colors)
+- ✅ **Keep** stroke attributes (FileMaker preserves these)
+- ✅ **Use** `fill="none"` for transparent shapes
+- ✅ **Add** explicit fill only for fixed colors (not theme-responsive)
 
 ### Stroke Attributes
 
-You can specify stroke properties that FileMaker will preserve:
+FileMaker preserves stroke properties:
 
 ```xml
 <path d="..."
-      fill="none"
       stroke="#000000"
       stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"/>
+<!-- No fill - inherits from fm_fill wrapper -->
 ```
 
-### When to Use Fixed Colors
+### Fixed Colors (Non-Theme)
 
-For icons that should **NOT** change with themes:
+For icons that should **NOT** change with themes, add explicit fill:
 
 ```xml
-<!-- Error icon - always red -->
+<!-- Error icon - always red, never theme color -->
 <circle cx="50" cy="50" r="10" fill="#FF0000" stroke="#CC0000" stroke-width="2"/>
 ```
 
-Use fixed colors for:
-- Icons with specific brand colors
-- Status indicators (error=red, success=green)
+Use explicit fill for:
+- Icons with specific brand colors that shouldn't change
+- Status indicators (error=red, success=green, warning=yellow)
 - Multi-color logos or designs
+- Gradient fills: `fill="url(#gradientId)"`
 
 ## Common Patterns
 
