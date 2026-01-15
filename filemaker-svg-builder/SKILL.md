@@ -23,28 +23,30 @@ cp assets/theme_button.svg my_button.svg
 
 ### Common Icon Requests
 
-**Simple shape icon:**
+**Simple theme-compatible icon:**
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <svg version="1.1" xmlns="http://www.w3.org/2000/svg"
      xmlns:xlink="http://www.w3.org/1999/xlink"
      width="100" height="100" viewBox="0 0 100 100">
-  <circle cx="50" cy="50" r="40"/>
+  <!-- Explicit fill - FileMaker replaces with theme color -->
+  <circle cx="50" cy="50" r="40" fill="#0000FF"/>
 </svg>
 ```
 
-**Theme-compatible icon (no explicit fill):**
+**Icon with stroke:**
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <svg version="1.1" xmlns="http://www.w3.org/2000/svg"
      xmlns:xlink="http://www.w3.org/1999/xlink"
      width="100" height="100" viewBox="0 0 100 100">
-  <!-- Omit fill attribute to inherit from fm_fill -->
-  <rect x="20" y="20" width="60" height="60" rx="5"/>
+  <!-- Explicit fill and stroke - FileMaker replaces fill with theme -->
+  <rect x="20" y="20" width="60" height="60" rx="5"
+        fill="#0000FF" stroke="#000000" stroke-width="2"/>
 </svg>
 ```
 
-**Icon with gradient:**
+**Icon with gradient (fixed colors):**
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <svg version="1.1" xmlns="http://www.w3.org/2000/svg"
@@ -56,6 +58,7 @@ cp assets/theme_button.svg my_button.svg
       <stop offset="100%" stop-color="#357ABD"/>
     </linearGradient>
   </defs>
+  <!-- Gradient fills are not replaced by theme -->
   <circle cx="50" cy="50" r="40" fill="url(#grad)"/>
 </svg>
 ```
@@ -84,6 +87,8 @@ The healing script automatically corrects:
 ✓ **Odd coordinate counts** - Fixes polyline/polygon points
 ✓ **Degrees to radians** - Converts rotation/skew transformations
 ✓ **Encoding issues** - Converts UTF-16 to UTF-8
+✓ **Fill attribute on root SVG** - Removes (FileMaker adds fm_fill wrapper)
+✓ **Missing fills on shapes** - Adds explicit fill="#0000FF" for theme compatibility
 
 ### Example Healing Session
 
@@ -202,45 +207,66 @@ Fix any errors reported by the validator. Common issues:
 
 FileMaker wraps SVG content in `<g class="fm_fill">` to enable dynamic theming.
 
-### Creating Theme-Compatible Icons
+### Critical Principles
 
-**Omit fill colors** on elements that should respond to themes:
+**For Theme-Compatible Icons:**
+
+1. **Root SVG**: Remove `fill` attribute from root `<svg>` element
+2. **Shape Elements**: Add explicit `fill` attribute (e.g., `fill="#0000FF"` or `fill="none"`)
+3. **Strokes**: Add explicit `stroke` attribute for stroked elements
+4. **FileMaker replaces** these explicit fills with theme colors via fm_fill
 
 ```xml
-<!-- Theme-compatible (inherits from fm_fill) -->
-<rect x="10" y="10" width="80" height="80"/>
+<!-- CORRECT: Theme-compatible icon -->
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+  <!-- No fill on root svg -->
+  <!-- Explicit fill on path - FileMaker replaces with theme color -->
+  <path d="M 20 80 L 50 20 L 80 80 Z" fill="#0000FF"/>
+  <circle cx="50" cy="50" r="10" fill="#0000FF" stroke="#000000" stroke-width="2"/>
+</svg>
 
 <!-- FileMaker wraps it as: -->
 <g class="fm_fill">
-  <rect x="10" y="10" width="80" height="80"/>
+  <svg ...>
+    <path d="M 20 80 L 50 20 L 80 80 Z" fill="#0000FF"/>
+    <!-- FileMaker replaces #0000FF with theme color -->
+  </svg>
 </g>
 ```
 
-### Mixing Theme and Fixed Colors
+### Why Explicit Fill is Required
 
-Combine both approaches:
+- FileMaker **replaces** explicit fill values with theme colors
+- Omitting fill causes undefined behavior
+- Use `fill="none"` for transparent shapes
+- Use any color (e.g., `#0000FF`) for shapes that should adopt theme color
+
+### Stroke Attributes
+
+You can specify stroke properties that FileMaker will preserve:
 
 ```xml
-<svg>
-  <!-- Inherits theme color -->
-  <rect x="10" y="10" width="80" height="80"/>
-
-  <!-- Always red, regardless of theme -->
-  <circle cx="50" cy="50" r="10" fill="#FF0000"/>
-</svg>
+<path d="..."
+      fill="none"
+      stroke="#000000"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"/>
 ```
 
-### When to Use Theme Integration
+### When to Use Fixed Colors
 
-**Use theme integration (omit fill) when:**
-- Icon should match button bar colors
-- Icon needs to support conditional formatting
-- Icon should adapt to different FileMaker themes
+For icons that should **NOT** change with themes:
 
-**Use explicit colors when:**
-- Icon requires specific brand colors
-- Visual meaning depends on color (e.g., red = error, green = success)
-- Icon includes multiple colors that form a logo or specific design
+```xml
+<!-- Error icon - always red -->
+<circle cx="50" cy="50" r="10" fill="#FF0000" stroke="#CC0000" stroke-width="2"/>
+```
+
+Use fixed colors for:
+- Icons with specific brand colors
+- Status indicators (error=red, success=green)
+- Multi-color logos or designs
 
 ## Common Patterns
 

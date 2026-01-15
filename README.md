@@ -11,13 +11,13 @@ An [AgentSkills.io](https://agentskills.io/) compatible skill for building, heal
 
 ## Features
 
-✓ **Create** FileMaker-compliant SVG icons from scratch
-✓ **Heal** existing SVGs to fix compatibility issues automatically
-✓ **Validate** against FileMaker Pro 14 SVG Grammar
-✓ **Theme integration** support (fm_fill)
-✓ **Pre-built templates** for common patterns
-✓ **Python scripts** for healing and validation
-✓ **Comprehensive documentation** with examples
+- **Create** FileMaker-compliant SVG icons from scratch
+- **Heal** existing SVGs to fix compatibility issues automatically
+- **Validate** against FileMaker Pro 14 SVG Grammar
+- **Theme integration** support (fm_fill)
+- **Pre-built templates** for common patterns
+- **Python scripts** for healing and validation
+- **Comprehensive documentation** with examples
 
 ## Compatible AI Agents & IDEs
 

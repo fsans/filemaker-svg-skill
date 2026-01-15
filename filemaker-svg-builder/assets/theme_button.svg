@@ -6,7 +6,7 @@
      height="60"
      viewBox="0 0 200 60">
   <!-- Theme-compatible button with rounded corners -->
-  <!-- No fill specified - will inherit from fm_fill -->
+  <!-- Explicit fill - FileMaker replaces with theme color -->
   <rect x="10" y="10" width="180" height="40" rx="5" ry="5"
-        style="stroke:#007AFF;stroke-width:2"/>
+        fill="#0000FF" stroke="#007AFF" stroke-width="2"/>
 </svg>

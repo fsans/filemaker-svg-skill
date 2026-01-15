@@ -135,6 +135,12 @@ class FileMakerSVGHealer:
                     root.set(attr, new_value)
                     self.fixes_applied.append(f"Removed units from {attr}: \"{old_value}\" → \"{new_value}\"")
 
+        # Remove fill attribute from root SVG element
+        # FileMaker wraps content in <g class="fm_fill">, so root svg should not have fill
+        if 'fill' in root.attrib:
+            del root.attrib['fill']
+            self.fixes_applied.append("Removed fill attribute from root <svg> element (FileMaker adds fm_fill wrapper)")
+
     def _extract_dimension_from_viewbox(self, root, dimension):
         """Extract width or height from viewBox attribute."""
         viewbox = root.get('viewBox')
@@ -172,6 +178,9 @@ class FileMakerSVGHealer:
 
         # Fix transform attribute (degrees to radians)
         self._fix_transform(element)
+
+        # Fix fill and stroke attributes for FileMaker compatibility
+        self._fix_fill_and_stroke(element, tag)
 
         # Remove unsupported attributes
         self._remove_unsupported_attributes(element, tag)
@@ -268,6 +277,33 @@ class FileMakerSVGHealer:
         if cleaned != d_value:
             element.set('d', cleaned)
             self.fixes_applied.append("Removed units from path data")
+
+    def _fix_fill_and_stroke(self, element, tag):
+        """Add explicit fill and stroke for FileMaker theme compatibility."""
+        # Shape elements that should have explicit fill/stroke
+        shape_elements = ['path', 'circle', 'ellipse', 'rect', 'polygon', 'polyline', 'line']
+
+        if tag not in shape_elements:
+            return
+
+        # Add explicit fill if missing
+        # FileMaker replaces explicit fills with fm_fill theme colors
+        if 'fill' not in element.attrib:
+            # Check if there's a style attribute with fill
+            style = element.get('style', '')
+            if 'fill' not in style:
+                # Add default fill that FileMaker will replace
+                element.set('fill', '#0000FF')
+                self.fixes_applied.append(f"Added explicit fill=\"#0000FF\" to <{tag}> (FileMaker will replace with theme color)")
+
+        # Add explicit stroke for stroked shapes if missing
+        # Lines and polylines are typically stroked, others optional
+        if tag in ['line', 'polyline']:
+            if 'stroke' not in element.attrib:
+                style = element.get('style', '')
+                if 'stroke' not in style:
+                    element.set('stroke', '#000000')
+                    self.fixes_applied.append(f"Added explicit stroke=\"#000000\" to <{tag}>")
 
     def _fix_coordinate_attributes(self, element):
         """Fix coordinate attributes by removing units."""
